@@ -61,12 +61,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(
-                                "/api/auth/**",
-                                "/api/quote",
-                                "/oauth2/**",
-                                "/login/oauth2/**",
-                                "/error"
-                        ).permitAll()
+                                        "/",
+                                        "/api/auth/**",
+                                        "/api/quote",
+                                        "/oauth2/**",
+                                        "/login/oauth2/**",
+                                        "/error"
+                                        ).permitAll()
                         .requestMatchers(
                                 "/api/commitments/**",
                                 "/api/records/**",
