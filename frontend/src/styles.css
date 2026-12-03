@@ -1,0 +1,199 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Load remote fonts through __root.tsx links.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-terracotta: var(--terracotta);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.982 0.004 85);
+  --foreground: oklch(0.24 0.012 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.31 0.02 30);
+  --popover: oklch(0.99 0.005 80);
+  --popover-foreground: oklch(0.31 0.02 30);
+  --primary: oklch(0.345 0.06 160);
+  --primary-foreground: oklch(0.98 0.008 100);
+  --secondary: oklch(0.91 0.04 130);
+  --secondary-foreground: oklch(0.31 0.02 30);
+  --muted: oklch(0.935 0.012 80);
+  --muted-foreground: oklch(0.5 0.02 40);
+  --accent: oklch(0.91 0.04 130);
+  --accent-foreground: oklch(0.31 0.02 30);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.903 0.012 90);
+  --input: oklch(0.903 0.012 90);
+  --ring: oklch(0.48 0.075 150);
+  --sage: oklch(0.89 0.04 130);
+  --sage-deep: oklch(0.35 0.065 155);
+  --sand: oklch(0.86 0.05 70);
+  --gold: oklch(0.86 0.1 85);
+  --terracotta: oklch(0.57 0.14 40);
+  --grid-dot: oklch(0.72 0.018 75);
+  --shadow-lift: 0 18px 40px -16px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-card: 0 36px 70px -32px color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+
+.dark {
+  --background: oklch(0.17 0.002 100);
+  --foreground: oklch(0.93 0.01 85);
+  --card: oklch(0.21 0.003 100);
+  --card-foreground: oklch(0.93 0.01 85);
+  --popover: oklch(0.21 0.003 100);
+  --popover-foreground: oklch(0.93 0.01 85);
+  --primary: oklch(0.72 0.1 80);
+  --primary-foreground: oklch(0.17 0.002 100);
+  --secondary: oklch(0.27 0.01 100);
+  --secondary-foreground: oklch(0.93 0.01 85);
+  --muted: oklch(0.25 0.004 100);
+  --muted-foreground: oklch(0.68 0.012 85);
+  --accent: oklch(0.27 0.01 100);
+  --accent-foreground: oklch(0.93 0.01 85);
+  --border: oklch(0.3 0.006 100);
+  --input: oklch(0.3 0.006 100);
+  --ring: oklch(0.72 0.1 80);
+  --sage: oklch(0.32 0.03 150);
+  --sage-deep: oklch(0.72 0.1 80);
+  --sand: oklch(0.3 0.03 70);
+  --gold: oklch(0.4 0.06 80);
+  --terracotta: oklch(0.66 0.13 42);
+  --grid-dot: oklch(0.45 0.01 90);
+}
+
+@layer base {
+  body { transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  ::selection {
+    background: var(--sage);
+    color: var(--foreground);
+  }
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility bg-editorial-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--grid-dot) 42%, transparent) 0.8px, transparent 0.8px);
+  background-size: 28px 28px;
+}
+
+@utility section-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+@utility link-underline {
+  position: relative;
+  transition: color 0.3s ease;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 2px;
+    width: 100%;
+    background: var(--sage-deep);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover {
+    color: var(--sage-deep);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A compact mobile schedule retains all inline editing controls. */
+@media (max-width: 640px) {
+  .schedule-head { display: none; }
+  .schedule-row { grid-template-columns: minmax(0, 1fr) 2rem 5rem; gap: 0.25rem 0.5rem; }
+  .schedule-time { grid-column: 1; grid-row: 1; }
+  .schedule-activity { grid-column: 1 / 3; grid-row: 2; }
+  .schedule-check { grid-column: 2; grid-row: 1; }
+  .schedule-actions { grid-column: 3; grid-row: 1 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
